@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lifewith pallavi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS : BLUE PALETTE ─────────────────────────────────── */
+    :root {
+      --bg:          #EEF3FB;          /* soft sky blue-white */
+      --bg-card:     #F7FAFF;          /* near-white with blue tint */
+      --bg-nav:      #2A4A7F;          /* deep navy blue */
+      --nav-text:    #DDE8FF;
+      --text-main:   #0D1F3C;          /* dark ink-blue */
+      --text-muted:  #4A6590;
+      --text-link:   #2563EB;
+      --accent:      #3B6FD4;          /* mid cornflower blue */
+      --accent-soft: #93B4E8;
+      --border:      #C4D5EE;
+      --header-bg:   #EEF3FB;
+      --card-shadow: 0 2px 14px rgba(30, 60, 120, 0.09);
+      --input-bg:    #F0F5FF;
+      --modal-bg:    rgba(13, 31, 60, 0.48);
+    }
+
+    [data-theme="dark"] {
+      --bg:          #0A1628;          /* deep midnight blue */
+      --bg-card:     #111E35;
+      --bg-nav:      #07101F;
+      --nav-text:    #A8C4F0;
+      --text-main:   #D6E4FF;
+      --text-muted:  #6A90C0;
+      --text-link:   #7EAEF5;
+      --accent:      #4D88F0;
+      --accent-soft: #2A4A7F;
+      --border:      #1C3055;
+      --header-bg:   #0A1628;
+      --card-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+      --input-bg:    #111E35;
+      --modal-bg:    rgba(0, 0, 0, 0.65);
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.35s, color 0.35s;
+      line-height: 1.65;
+    }
+
+    a { color: var(--text-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── HEADER ────────────────────────────────────────────────────────── */
+    #site-header {
+      background: var(--header-bg);
+      text-align: center;
+      padding: 2.2rem 1rem 1.4rem;
+      position: relative;
+      transition: background 0.35s;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #site-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 400;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    #site-header h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    #site-header .tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    /* Night mode toggle pill */
+    #theme-toggle {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── NAV ───────────────────────────────────────────────────────────── */
+    nav#main-nav {
+      background: var(--bg-nav);
+      transition: background 0.35s;
+    }
+
+    nav#main-nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0; padding: 0;
+    }
+
+    nav#main-nav ul li a {
+      display: block;
+      padding: 0.85rem 1.4rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--nav-text);
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    nav#main-nav ul li a:hover,
+    nav#main-nav ul li a.active {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* ─── MAIN WRAPPER ──────────────────────────────────────────────────── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    /* ─── HERO ROW ──────────────────────────────────────────────────────── */
+    #hero-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    #profile-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      max-height: 340px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border);
+      background: var(--border);
+      /* Placeholder gradient shown when image is missing */
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #profile-img-wrap img {
+      border-radius: 16px;
+    }
+
+    /* Shown only when profile.jpg is missing */
+    #profile-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    #profile-placeholder .ph-icon { font-size: 3rem; }
+
+    #welcome-col { padding-top: 0.5rem; }
+
+    #welcome-col h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      color: var(--text-main);
+    }
+
+    #welcome-col p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.82;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 1.4rem 0;
+    }
+
+    /* ─── SECTION HEADING ───────────────────────────────────────────────── */
+    #posts-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── CARDS GRID ────────────────────────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ─── POST CARD ─────────────────────────────────────────────────────── */
+    .post-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(30, 60, 140, 0.15);
+    }
+
+    .post-card .card-img {
+      height: 170px;
+      overflow: hidden;
+      background: var(--border);
+      position: relative;
+    }
+
+    .card-category-badge {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .card-placeholder-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--border) 0%, var(--bg) 100%);
+    }
+
+    .post-card .card-body {
+      padding: 1.1rem 1.25rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .post-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .post-card .card-excerpt {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .post-card .read-more {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-top: 0.2rem;
+    }
+
+    .post-card .read-more:hover { text-decoration: underline; }
+
+    .btn-delete {
+      margin-top: 0.5rem;
+      background: none;
+      border: 1px solid #E05555;
+      color: #E05555;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.18s, color 0.18s;
+    }
+    .btn-delete:hover { background: #E05555; color: #fff; }
+
+    /* ─── EMPTY STATE ───────────────────────────────────────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 4.5rem 1rem;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state .empty-icon { font-size: 2.8rem; margin-bottom: 0.8rem; }
+
+    .empty-state p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* ─── ADMIN TOOLBAR ─────────────────────────────────────────────────── */
+    #admin-toolbar {
+      display: none;
+      background: var(--bg-card);
+      border: 1.5px dashed var(--accent-soft);
+      border-radius: 16px;
+      padding: 1.6rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    #admin-toolbar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-publish {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.7rem 1.9rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-publish:hover { background: #1E50B3; transform: translateY(-1px); }
+
+    /* ─── LOGIN MODAL ───────────────────────────────────────────────────── */
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--modal-bg);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    #modal-overlay.open { display: flex; }
+
+    #modal-box {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2.4rem 2rem;
+      width: min(92%, 380px);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    #modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    #modal-box p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    #modal-box input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 1rem;
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      color: var(--text-main);
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    #modal-box input:focus { border-color: var(--accent); }
+
+    #modal-error {
+      color: #D94040;
+      font-size: 0.82rem;
+      margin-bottom: 0.8rem;
+      display: none;
+    }
+
+    .modal-btns { display: flex; gap: 0.75rem; justify-content: center; }
+
+    .btn-modal-login {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.65rem 1.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-modal-login:hover { background: #1E50B3; }
+
+    .btn-modal-cancel {
+      background: none;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 0.65rem 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-modal-cancel:hover { border-color: var(--accent); }
+
+    /* ─── POST READER MODAL ─────────────────────────────────────────────── */
+    #post-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--modal-bg);
+      z-index: 1100;
+      align-items: flex-start;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      overflow-y: auto;
+      padding: 2rem 1rem;
+    }
+    #post-modal-overlay.open { display: flex; }
+
+    #post-modal-box {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2.5rem 2.2rem;
+      width: min(95%, 660px);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+      margin: auto;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    #post-modal-box .pm-category {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    #post-modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin-bottom: 0.7rem;
+    }
+
+    #post-modal-box .pm-date {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    #post-modal-box .pm-body {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.92;
+      white-space: pre-wrap;
+    }
+
+    .btn-close-post {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .btn-close-post:hover { color: var(--text-main); }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-nav);
+      color: var(--nav-text);
+      padding: 1.1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      transition: background 0.35s;
+    }
+
+    .footer-links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .footer-links a { color: var(--nav-text); opacity: 0.75; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; text-decoration: none; }
+
+    /* Hidden admin link — very low opacity, blends into footer */
+    #login-link {
+      opacity: 0.28;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--nav-text);
+      transition: opacity 0.2s;
+      user-select: none;
+    }
+    #login-link:hover { opacity: 0.85; }
+
+    #btn-logout {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--nav-text);
+      border-radius: 6px;
+      padding: 0.22rem 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    #btn-logout:hover { background: rgba(255,255,255,0.12); }
+
+    /* Social icon row */
+    .social-icons { display: flex; gap: 1rem; }
+    .social-icons a { color: var(--nav-text); opacity: 0.7; font-size: 1.05rem; transition: opacity 0.2s; }
+    .social-icons a:hover { opacity: 1; text-decoration: none; }
+
+    /* ─── TOAST ─────────────────────────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.87rem;
+      padding: 0.75rem 1.7rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 28px rgba(30,60,140,0.25);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2000;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-card:nth-child(1) { animation-delay: 0.05s; }
+    .post-card:nth-child(2) { animation-delay: 0.12s; }
+    .post-card:nth-child(3) { animation-delay: 0.19s; }
+    .post-card:nth-child(4) { animation-delay: 0.26s; }
+    .post-card:nth-child(5) { animation-delay: 0.33s; }
+    .post-card:nth-child(6) { animation-delay: 0.40s; }
+    .post-card:nth-child(7) { animation-delay: 0.47s; }
+    .post-card:nth-child(8) { animation-delay: 0.54s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .post-card { animation: none; opacity: 1; transform: none; }
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      #hero-row { grid-template-columns: 1fr; }
+      #profile-img-wrap { max-height: 260px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+      #theme-toggle { top: 0.8rem; right: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
+  <header id="site-header">
+    <button id="theme-toggle" aria-label="Toggle dark mode">
+      <span id="theme-icon">🌙</span>
+      <span id="theme-label">Night</span>
+    </button>
+    <h1><em>lifewith</em> pallavi</h1>
+    <p class="tagline">Nostalgia, Film, Melodies &amp; Everyday Comforts</p>
+  </header>
+
+  <!-- ═══ NAV ══════════════════════════════════════════════════════════ -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="#" class="nav-link active" data-category="all">Home</a></li>
+      <li><a href="#" class="nav-link" data-category="Movies">Movies</a></li>
+      <li><a href="#" class="nav-link" data-category="Music">Music</a></li>
+      <li><a href="#" class="nav-link" data-category="Series">Series</a></li>
+      <li><a href="#" class="nav-link" data-category="Books">Books</a></li>
+      <li><a href="#" class="nav-link" data-category="Food">Food</a></li>
+      <li><a href="#" class="nav-link" data-category="Journal">Journal</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ MAIN ══════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- HERO: profile photo + welcome bio -->
+    <section id="hero-row" aria-label="About Pallavi">
+      <div id="profile-img-wrap">
+        <!-- Place your photo named profile.jpg in the same folder -->
+        <img id="profile-img" src="me.jpeg" alt="Pallavi"
+             onerror="this.style.display='none'; document.getElementById('profile-placeholder').style.display='flex';" />
+        <div id="profile-placeholder" style="display:none;">
+          <div class="ph-icon">🖼️</div>
+          <p>Place <strong>profile.jpg</strong> in the same folder as this file</p>
+        </div>
+      </div>
+
+      <div id="welcome-col">
+        <h2>Hi, I'm Pallavi!</h2>
+        <p>
+          Welcome to my corner. Here I share the stories, sounds, and flavors
+          that make my heart happy and evoke the beautiful ache of memory.
+          Pull up a chair and stay a while.
+        </p>
+        <hr class="divider" />
+        <!-- Mini previews of the 2 latest posts; empty until you publish -->
+        <div id="featured-mini" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
+        <p id="featured-empty" style="font-family:'Lora',serif;font-style:italic;font-size:0.9rem;color:var(--text-muted);display:none;">
+          Your first post will appear here ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- ADMIN: Write a new post (hidden until logged in) -->
+    <section id="admin-toolbar" aria-label="Admin write panel">
+      <h3>✍️ Write a New Post</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="post-title">Title</label>
+          <input type="text" id="post-title" placeholder="Give your post a title…" />
+        </div>
+        <div class="form-group">
+          <label for="post-category">Category</label>
+          <select id="post-category">
+            <option value="Movies">Movies</option>
+            <option value="Music">Music</option>
+            <option value="Series">Series</option>
+            <option value="Books">Books</option>
+            <option value="Food">Food</option>
+            <option value="Journal">Journal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="post-content">Content</label>
+        <textarea id="post-content" placeholder="Tell your story here…"></textarea>
+      </div>
+      <button class="btn-publish" onclick="publishPost()">Publish Post</button>
+    </section>
+
+    <!-- POSTS GRID -->
+    <section id="posts-section">
+      <h3 id="section-heading">Latest from the Corner</h3>
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+      <!-- Subtle hidden admin link — visitors won't notice it -->
+      <a href="#" id="login-link" onclick="openLoginModal(event)">Login</a>
+      <button id="btn-logout" onclick="logout()">Log out</button>
+    </div>
+    <div class="social-icons" aria-label="Social">
+      <a href="#" title="YouTube">▶</a>
+      <a href="#" title="TikTok">♪</a>
+      <a href="#" title="Instagram">◎</a>
+      <a href="#" title="Pinterest">✿</a>
+    </div>
+  </footer>
+
+  <!-- ═══ LOGIN MODAL ═══════════════════════════════════════════════════ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Admin login">
+    <div id="modal-box">
+      <h2>Admin Login</h2>
+      <p>Enter your password to access the writing panel.</p>
+      <input type="password" id="password-input" placeholder="••••••••"
+             onkeydown="if(event.key==='Enter') attemptLogin()" />
+      <p id="modal-error">Incorrect password — try again.</p>
+      <div class="modal-btns">
+        <button class="btn-modal-login" onclick="attemptLogin()">Enter</button>
+        <button class="btn-modal-cancel" onclick="closeLoginModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ POST READER MODAL ════════════════════════════════════════════ -->
+  <div id="post-modal-overlay" role="dialog" aria-modal="true" aria-label="Read post"
+       onclick="handlePostModalClick(event)">
+    <div id="post-modal-box">
+      <button class="btn-close-post" onclick="closePostModal()" aria-label="Close">×</button>
+      <p class="pm-category" id="pm-category"></p>
+      <h2 id="pm-title"></h2>
+      <p class="pm-date" id="pm-date"></p>
+      <div class="pm-body" id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ════════════════════════════════════════════════════════ -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══ SCRIPTS ══════════════════════════════════════════════════════ -->
+  <script>
+    /* ── SETTINGS ── change your password here ─────────────────────── */
+    const ADMIN_PASSWORD = "pallavi123";   // ← change to your own password
+    const LS_KEY         = "lwp_posts_v2"; // storage key (v2 = fresh, no old seeds)
+    const LS_THEME_KEY   = "lwp_theme";
+
+    /* Category emoji for card art */
+    const EMOJI = {
+      Movies: "🎬", Music: "🎵", Series: "📺",
+      Books:  "📖", Food:  "🍜", Journal: "✍️"
+    };
+
+    /* ── STATE ─────────────────────────────────────────────────────── */
+    let isAdmin        = false;
+    let activeCategory = "all";
+
+    /* ── STORAGE ───────────────────────────────────────────────────── */
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(LS_KEY, JSON.stringify(posts));
+    }
+
+    /* ── RENDER ────────────────────────────────────────────────────── */
+    function render() {
+      const posts    = loadPosts();
+      const grid     = document.getElementById("cards-grid");
+      const heading  = document.getElementById("section-heading");
+
+      const filtered = activeCategory === "all"
+        ? posts
+        : posts.filter(p => p.category === activeCategory);
+
+      heading.textContent = activeCategory === "all"
+        ? "Latest from the Corner"
+        : activeCategory;
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">☕</div>
+            <p>Nothing written here yet… cooking up something soon!</p>
+          </div>`;
+      } else {
+        filtered.forEach((post, i) => {
+          const card = document.createElement("article");
+          card.className = "post-card";
+          card.style.animationDelay = `${0.05 + i * 0.07}s`;
+
+          const emoji   = EMOJI[post.category] || "📝";
+          const excerpt = post.content.length > 120
+            ? post.content.slice(0, 120) + "…"
+            : post.content;
+
+          card.innerHTML = `
+            <div class="card-img">
+              <div class="card-placeholder-art" aria-hidden="true">${emoji}</div>
+              <span class="card-category-badge">${post.category}</span>
+            </div>
+            <div class="card-body">
+              <h4>${escHtml(post.title)}</h4>
+              <p class="card-excerpt">${escHtml(excerpt)}</p>
+              <a class="read-more" href="#" onclick="openPost(event,'${post.id}')">Read More →</a>
+              ${isAdmin ? `<button class="btn-delete" onclick="deletePost('${post.id}')">Delete</button>` : ""}
+            </div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      /* Featured mini previews in hero col */
+      renderMini(posts);
+    }
+
+    function renderMini(posts) {
+      const container = document.getElementById("featured-mini");
+      const emptyNote = document.getElementById("featured-empty");
+      container.innerHTML = "";
+
+      if (posts.length === 0) {
+        emptyNote.style.display = "block";
+        return;
+      }
+      emptyNote.style.display = "none";
+
+      posts.slice(0, 2).forEach(post => {
+        const emoji   = EMOJI[post.category] || "📝";
+        const excerpt = post.content.length > 68
+          ? post.content.slice(0, 68) + "…"
+          : post.content;
+
+        const div = document.createElement("div");
+        div.style.cssText = "display:flex;gap:0.9rem;align-items:flex-start;";
+        div.innerHTML = `
+          <div style="width:70px;height:58px;flex-shrink:0;border-radius:10px;background:var(--border);
+               display:flex;align-items:center;justify-content:center;font-size:1.55rem;">${emoji}</div>
+          <div>
+            <a href="#" onclick="openPost(event,'${post.id}')"
+               style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:600;
+                      color:var(--text-main);line-height:1.35;">${escHtml(post.title)}</a>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;line-height:1.55;">
+              ${escHtml(excerpt)}</p>
+          </div>`;
+        container.appendChild(div);
+      });
+    }
+
+    /* Escape HTML to prevent XSS */
+    function escHtml(str) {
+      return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+                .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+
+    /* ── NAV FILTER ────────────────────────────────────────────────── */
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+        activeCategory = link.dataset.category;
+        render();
+        document.getElementById("posts-section")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    /* ── LOGIN ─────────────────────────────────────────────────────── */
+    function openLoginModal(e) {
+      if (e) e.preventDefault();
+      if (isAdmin) { showToast("Already logged in!"); return; }
+      document.getElementById("modal-overlay").classList.add("open");
+      document.getElementById("modal-error").style.display = "none";
+      document.getElementById("password-input").value = "";
+      setTimeout(() => document.getElementById("password-input").focus(), 80);
+    }
+
+    function closeLoginModal() {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    function attemptLogin() {
+      if (document.getElementById("password-input").value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closeLoginModal();
+        document.getElementById("admin-toolbar").style.display = "block";
+        document.getElementById("btn-logout").style.display    = "inline-block";
+        render();
+        showToast("Welcome back, Pallavi! ✨");
+      } else {
+        document.getElementById("modal-error").style.display = "block";
+        document.getElementById("password-input").select();
+      }
+    }
+
+    function logout() {
+      isAdmin = false;
+      document.getElementById("admin-toolbar").style.display = "none";
+      document.getElementById("btn-logout").style.display    = "none";
+      render();
+      showToast("Logged out.");
+    }
+
+    document.getElementById("modal-overlay").addEventListener("click", function(e) {
+      if (e.target === this) closeLoginModal();
+    });
+
+    /* ── PUBLISH ───────────────────────────────────────────────────── */
+    function publishPost() {
+      const title    = document.getElementById("post-title").value.trim();
+      const category = document.getElementById("post-category").value;
+      const content  = document.getElementById("post-content").value.trim();
+
+      if (!title)   { showToast("Please add a title."); return; }
+      if (!content) { showToast("Content can't be empty."); return; }
+
+      const posts = loadPosts();
+      posts.unshift({
+        id:       "post-" + Date.now(),
+        title, category, content,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      savePosts(posts);
+
+      document.getElementById("post-title").value   = "";
+      document.getElementById("post-content").value = "";
+
+      activeCategory = category;
+      document.querySelectorAll(".nav-link").forEach(l => {
+        l.classList.toggle("active", l.dataset.category === category);
+      });
+
+      render();
+      showToast(`"${title}" published! 🎉`);
+      document.getElementById("posts-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ── DELETE ────────────────────────────────────────────────────── */
+    function deletePost(id) {
+      if (!confirm("Delete this post permanently?")) return;
+      savePosts(loadPosts().filter(p => p.id !== id));
+      render();
+      showToast("Post deleted.");
+    }
+
+    /* ── POST READER ───────────────────────────────────────────────── */
+    function openPost(e, id) {
+      e.preventDefault();
+      const post = loadPosts().find(p => p.id === id);
+      if (!post) return;
+      document.getElementById("pm-category").textContent = post.category;
+      document.getElementById("pm-title").textContent    = post.title;
+      document.getElementById("pm-date").textContent     = post.date
+        ? new Date(post.date).toLocaleDateString("en-IN",
+            { day:"numeric", month:"long", year:"numeric" })
+        : "";
+      document.getElementById("pm-body").textContent = post.content;
+      document.getElementById("post-modal-overlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePostModal() {
+      document.getElementById("post-modal-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handlePostModalClick(e) {
+      if (e.target === document.getElementById("post-modal-overlay")) closePostModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closePostModal(); closeLoginModal(); }
+    });
+
+    /* ── THEME ─────────────────────────────────────────────────────── */
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("theme-icon").textContent  = t === "dark" ? "☀️" : "🌙";
+      document.getElementById("theme-label").textContent = t === "dark" ? "Day"  : "Night";
+      localStorage.setItem(LS_THEME_KEY, t);
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      applyTheme(
+        document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"
+      );
+    });
+
+    /* ── TOAST ─────────────────────────────────────────────────────── */
+    let _toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    /* ── INIT ──────────────────────────────────────────────────────── */
+    (function init() {
+      applyTheme(localStorage.getItem(LS_THEME_KEY) || "light");
+      render();
+    })();
+  </script>
+</body>
+</html>
